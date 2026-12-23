@@ -26,10 +26,6 @@ I'm Saksham, a CS student doing two degrees at once: a BS in Data Science at **I
 
 <div align="center">
 
-<h3><img src="assets/title-terminal.png" alt="terminal" height="64"/></h3>
-
-<img src="assets/neofetch-v15.svg" alt="neofetch-style card: ASCII portrait, SKSM-OS, languages, focus, projects, contact, achievements" width="100%"/>
-
 <h3><img src="assets/title-contributions.png" alt="contributions" height="64"/></h3>
 
 <picture>

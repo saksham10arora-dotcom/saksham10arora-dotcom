@@ -24,6 +24,6 @@ def sticker(name, text, f, size, bg, fg, shape, ang):
     else: d.polygon([(cx - w / 2 - 34, cy - h / 2 - 34), (cx + w / 2 + 40, cy - h / 2 - 42), (cx + w / 2 + 32, cy + h / 2 + 38), (cx - w / 2 - 40, cy + h / 2 + 34)], fill=255)
     o = Image.new('RGBA', (S, S)); border = im.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(1)); o.paste((255, 255, 255, 255), (0, 0), border); o.paste(Image.new('RGBA', (S, S), bg), (0, 0), im); ImageDraw.Draw(o).text((cx - (l + r) / 2, cy - (t + b) / 2), text, font=ft, fill=fg)
     o = shadow(o.rotate(ang, resample=Image.BICUBIC), 6, 5); o = o.crop(o.getbbox()); h2 = 200; o = o.resize((int(o.width * h2 / o.height), h2), Image.LANCZOS) if o.height > h2 else o; o.save(f'sticker-{name}.png', optimize=True)
-for w, s in (('about', 11), ('terminal', 4), ('contributions', 23)): title(w, s)
+for w, s in (('about', 11), ('contributions', 23)): title(w, s)
 I, B, N_, Q = F[0], F[1], F[2], F[2]
 sticker('portfolio', 'portfolio', I, 74, '#eaf56b', '#0b0b10', 'burst', -9); sticker('blog', 'the blog', B, 74, '#ff6fae', '#14131f', 'oval', 6); sticker('linkedin', 'linkedin', N_, 66, '#2438c9', '#ffffff', 'tape', -4); sticker('x', 'X', I, 120, '#12131c', '#ffffff', 'disc', 8); sticker('email', 'mail me', Q, 66, '#ff3a1f', '#fff1d0', 'stamp', -6)
