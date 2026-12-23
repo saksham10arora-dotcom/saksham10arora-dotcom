@@ -5,7 +5,7 @@ on:
     - cron: "30 20 * * *" # 02:00 in India
   workflow_dispatch:
   push:
-    branches: [main, readme/graph]
+    branches: [main]
     paths: ["graph/**", ".github/workflows/graph.yml"]
 
 permissions:
