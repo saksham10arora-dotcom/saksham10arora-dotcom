@@ -1,0 +1,60 @@
+name: Draw the contribution graph
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["graph/**", ".github/workflows/graph.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graph
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        theme: [dark, light]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: npm ci
+        working-directory: graph
+      - name: Get the last year of contributions
+        working-directory: graph
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api graphql -F login=${{ github.repository_owner }} -f query='query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}' > days.json
+      - name: Render
+        working-directory: graph
+        run: |
+          mkdir -p out dist
+          node render.mjs still ${{ matrix.theme }} 6 32 1600
+          cp out/${{ matrix.theme }}/still-6.png dist/still-${{ matrix.theme }}.png
+          node render.mjs loop ${{ matrix.theme }} dist/graph-${{ matrix.theme }}.avif 16 1600 25
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.theme }}", path: graph/dist }
+
+  publish:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: graph
+          build_dir: dist
+          keep_history: false
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
