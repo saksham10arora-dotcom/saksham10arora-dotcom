@@ -33,9 +33,17 @@ def data():
     # framed close-up: x 200..620, y 210..470 of the 800px photo
     fx, fy, fw, fh = 26, 232, 388, 330; crop = ImageOps.autocontrast(P.convert('L').crop((262, 118, 662, 118 + int(400 * fh / fw))).resize((fw, fh), Image.LANCZOS), cutoff=1).filter(ImageFilter.UnsharpMask(5, 120, 0)); g = arr(crop); k = arr(M.crop((262, 118, 662, 118 + int(400 * fh / fw))).resize((fw, fh), Image.LANCZOS))
     yy, xx = np.mgrid[0:fh, 0:fw].astype(np.float32); body = halftone(np.clip(g ** .75 * 1.12, 0, 1), 4.2, 28, xx, yy); q = 388 / 400
-    lens = Image.new('L', (fw * 2, fh * 2)); d = ImageDraw.Draw(lens)
-    for poly in LENS: d.polygon([((px - 262) * q * 2, (py - 118) * q * 2) for px, py in poly], fill=255)
-    lens = arr(lens.filter(ImageFilter.GaussianBlur(3)).resize((fw, fh), Image.LANCZOS)); lens = ss(lens, .35, .65)
+    def shape(polys, grow=0):  # smooth closed curves through the points, at 4x
+        m = Image.new('L', (fw * 4, fh * 4)); d = ImageDraw.Draw(m)
+        for poly in polys:
+            P4 = np.array(poly, np.float32); n = len(P4); pts4 = []
+            for i in range(n):
+                a, b, c_, e = P4[i - 1], P4[i], P4[(i + 1) % n], P4[(i + 2) % n]
+                for t in np.linspace(0, 1, 10, endpoint=False): pts4.append(.5 * (2 * b + (c_ - a) * t + (2 * a - 5 * b + 4 * c_ - e) * t * t + (3 * b - a - 3 * c_ + e) * t ** 3))
+            pts4 = [((px - 262) * q * 4, (py - 118) * q * 4) for px, py in pts4]; d.polygon(pts4, fill=255)
+            if grow: d.line(pts4 + pts4[:2], fill=255, width=grow * 8, joint='curve')
+        return arr(m.resize((fw, fh), Image.LANCZOS))
+    lens, frame, halo = shape(LENS), shape([FRAME]), shape([FRAME], 2)
     wear = ss(noise(H, W, 1.3, 21) + .5 * noise(H, W, 9, 22), 1.5, 1.9)
     T = text_mask(W, H, [('I SAW IT IN', IMP, 76, 0, 220, 640, 'ms', 0), ('THE DATA', IMP, 104, 0, 220, 738, 'ms', 0)]); pinkm = np.zeros((H, W), np.float32)
     lab = Image.new('RGBA', (W * 2, H * 2)); d = ImageDraw.Draw(lab); d.rectangle((476, 44, 852, 400), fill='#ffe9f0')
@@ -43,22 +51,25 @@ def data():
     lab = lab.rotate(-3, center=(660, 220), resample=Image.BICUBIC).resize((W, H), Image.LANCZOS); L = arr(lab)
     blk = Image.new('RGBA', (W * 2, H * 2)); d = ImageDraw.Draw(blk); d.rectangle((48, 60, 400, 420), fill='#2411c4')
     for i, (l, dx) in enumerate([('read it', 0), ('break it', 70), ('fix it', 18), ('post it', 50), ('anyway', 92)]): d.text((66 + dx, 74 + i * 64), l, font=font(HN, 62, 0), fill='#ffffff')
-    blk = arr(blk.rotate(2, center=(224, 240), resample=Image.BICUBIC).resize((W, H), Image.LANCZOS)); rs = np.random.default_rng(3); pts = [(rs.random(), rs.normal(0, .11)) for _ in range(46)]; out = []
+    blk = arr(blk.rotate(2, center=(224, 240), resample=Image.BICUBIC).resize((W, H), Image.LANCZOS)); rs = np.random.default_rng(3); pts = [(rs.random(), rs.normal(0, .10)) for _ in range(60)]; out = []
     for f in range(N):
         p = f / N; r = .5 + .5 * np.sin(TAU * (y / 210 + .22 * a1 + .08 * np.sin(x / 60 + TAU * p))); c = ramp(r, [(0, '#5a6fd6'), (.35, '#8f7fd8'), (.6, '#c9a0c9'), (.8, '#d8d27a'), (1, '#7fb08a')]); rip = ss(np.roll(hz, int(round(W * 0)), 1) + .8 * np.sin(y / 3.2 + 5 * a2 + TAU * p), .9, 1.5); c = over(c, hexc('#3b4bb8'), rip * .75); c = c * (1 + .09 * grain[..., None])
         fr = np.zeros((H, W), np.float32); fr[fy - 12:fy + fh + 206, fx - 12:fx + fw + 12] = 1; per = ((np.hypot((x - 7) % 14 - 7, np.minimum(np.abs(y - (fy - 12)), np.abs(y - (fy + fh + 206)))) < 4) | (np.hypot((y - 3) % 14 - 7, np.minimum(np.abs(x - (fx - 12)), np.abs(x - (fx + fw + 11)))) < 4)); c = over(c, cream, fr * (1 - per))
         Z = over(np.broadcast_to(cream, (fh, fw, 3)), blue, (1 - k) * (ss(.5 + .5 * np.sin(yy / 2.4 + 3 * np.sin(xx / 40 + TAU * p)), .35, .65))); Z = over(Z, cream, k); Z = over(Z, pink, k * ss(g, .30, .55) * (1 - ss(g, .62, .85)) * .55); Z = over(Z, ink, body * k)
         sc = Image.new('RGB', (fw * 2, fh * 2), '#1a1f8f'); d = ImageDraw.Draw(sc); grow = min(1, p * 1.7)
-        for (ax, ay, bw, bh) in BOX:
-            ax, ay, bw, bh = [(v0 - o) * q * 2 for v0, o in ((ax, 262), (ay, 118))] + [bw * q * 2, bh * q * 2]
-            for i in range(1, 6): d.line((ax, ay + bh * i / 6, ax + bw, ay + bh * i / 6), fill='#3a43c9', width=2); d.line((ax + bw * i / 6, ay, ax + bw * i / 6, ay + bh), fill='#3a43c9', width=2)
-            for j, (u, e) in enumerate(pts):
-                if u < grow: X0, Y0 = ax + bw * (.06 + .88 * u), ay + bh * (.86 - .70 * u + e); d.ellipse((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5), fill='#ffe45c')
-            d.line((ax + bw * .06, ay + bh * .86, ax + bw * (.06 + .88 * grow), ay + bh * (.86 - .70 * grow)), fill='#ff4d8d', width=7)
-        Z = over(Z, arr(sc.resize((fw, fh), Image.LANCZOS)), lens); c[fy:fy + fh, fx:fx + fw] = Z
+        # one chart, seen through both lenses, tilted the way the glasses sit
+        at = lambda u, v: (((BOX[0] + BOX[2] * u) - 262) * q * 2, ((BOX[1] + BOX[3] * v + BOX[2] * u * .055) - 118) * q * 2)
+        for i in range(1, 13): d.line((*at(i / 13, -.2), *at(i / 13, 1.2)), fill='#3f49d6', width=2)
+        for i in range(0, 6): d.line((*at(0, i / 5), *at(1, i / 5)), fill='#3f49d6', width=2)
+        d.line((*at(.03, .86), *at(.03 + .94 * grow, .86 - .74 * grow)), fill='#ff4d8d', width=7)
+        for u, e in pts:
+            if u < grow: X0, Y0 = at(.03 + .94 * u, .86 - .74 * u + e); d.ellipse((X0 - 6, Y0 - 6, X0 + 6, Y0 + 6), fill='#ffe45c')
+        Z = over(Z, cream, halo); Z = over(Z, ink, frame); Z = over(Z, arr(sc.resize((fw, fh), Image.LANCZOS)), lens); c[fy:fy + fh, fx:fx + fw] = Z
         bar = ((y > fy + fh + 8) & (y < fy + fh + 196) & (x > fx) & (x < fx + fw)).astype(np.float32); c = over(c, blue, bar * (1 - .9 * wear)); c = over(c, cream, T * (1 - .8 * wear)); c = over(c, L[..., :3], L[..., 3]); c = over(c, blk[..., :3], blk[..., 3]); out.append(c)
-    return out, 10, 48
-LENS = [[(338, 298), (478, 300), (474, 362), (462, 384), (440, 390), (372, 386), (350, 376), (342, 350)], [(492, 304), (588, 312), (584, 372), (572, 394), (520, 392), (500, 382), (492, 350)]]; BOX = [(340, 298, 138, 92), (490, 304, 98, 90)]
+    return out, 10, 96
+# traced from the glasses in the photo
+FRAME = [(352, 297), (380, 297), (420, 301), (448, 311), (466, 316), (484, 313), (510, 310), (545, 311), (592, 320), (588, 345), (577, 370), (568, 388), (548, 394), (518, 393), (499, 387), (490, 366), (484, 344), (472, 335), (462, 339), (450, 356), (440, 374), (426, 382), (398, 381), (372, 374), (361, 358), (357, 325)]
+LENS = [[(367, 306), (395, 304), (428, 308), (450, 318), (452, 332), (443, 354), (431, 371), (412, 375), (390, 373), (373, 366), (367, 350), (364, 325)], [(491, 319), (515, 316), (548, 317), (578, 323), (579, 338), (571, 364), (561, 384), (540, 387), (515, 385), (502, 375), (495, 352), (488, 332)]]; BOX = (363, 303, 217, 78)
 def drums():
     N = 16; red, cream, ink = map(hexc, ('#ff3a1f', '#fff1d0', '#120a0c')); out = []; T = text_mask(W, H, [('GRADE 8', IMP, 122, 0, 24, 128, 'ls', 0), ('DRUMS', IMP, 144, 0, 22, 262, 'ls', 0)]); S = text_mask(W, H, [('sorry,', HN, 46, 1, 30, 676, 'ls', 0), ('neighbours.', HN, 46, 1, 30, 722, 'ls', 0)]); Sh = ss(blur(T, 4), .05, .2)
     for f in range(N):
