@@ -8,7 +8,7 @@ Data Science · Quant Research · Systems · C++20
 
 <br/>
 
-<img src="assets/neofetch-v14.svg" alt="neofetch-style card: ASCII portrait, SKSM-OS, languages, focus, achievements"/>
+<img src="assets/neofetch-v15.svg" alt="neofetch-style card: ASCII portrait, SKSM-OS, languages, focus, projects, contact, achievements" width="100%"/>
 
 </div>
 <br/>
@@ -29,22 +29,11 @@ I'm Saksham, a CS student doing two degrees at once: a BS in Data Science at **I
 
 ---
 
-### Places I built, all in the browser
+### 5,428 characters
 
-These are recordings. Click one to walk in.
+From the front they are my face. From the side, the same characters are my name.
 
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/next-page/"><img src="assets/worlds/next-page.avif" alt="A city that ends in a torn page, with the next city behind it" width="100%"></a><br><sub>A city that ends in a torn page, with the next city behind it</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/dollhouse/"><img src="assets/worlds/dollhouse.avif" alt="A room with a model of itself inside. Move one chair and every chair moves" width="100%"></a><br><sub>A room with a model of itself inside. Move one chair and every chair moves</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/take-the-moon/"><img src="assets/worlds/take-the-moon.avif" alt="Pick the moon out of the sky and use it as a lamp" width="100%"></a><br><sub>Pick the moon out of the sky and use it as a lamp</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/endless-stairs/"><img src="assets/worlds/endless-stairs.avif" alt="Stairs that only go down and never get lower" width="100%"></a><br><sub>Stairs that only go down and never get lower</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/cube-city/"><img src="assets/worlds/cube-city.avif" alt="Six places on one cube. Turn it and the streets change" width="100%"></a><br><sub>Six places on one cube. Turn it and the streets change</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/places/small-universe/"><img src="assets/worlds/small-universe.avif" alt="A universe so small that what you throw ahead comes back from behind" width="100%"></a><br><sub>A universe so small that what you throw ahead comes back from behind</sub></td>
-</tr>
-</table>
+<a href="https://saksham.digital"><img src="assets/same-characters.gif" alt="A cloud of ASCII characters in 3D. It turns from a portrait of Saksham into the word SAKSHAM and back" width="100%"></a>
 
 ---
 
@@ -53,7 +42,7 @@ These are recordings. Click one to walk in.
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saksham10arora-dotcom/saksham10arora-dotcom/output/pacman-contribution-graph.svg"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saksham10arora-dotcom/saksham10arora-dotcom/output/pacman-contribution-graph-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saksham10arora-dotcom/saksham10arora-dotcom/output/pacman-contribution-graph.svg"/>
   <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/saksham10arora-dotcom/saksham10arora-dotcom/output/pacman-contribution-graph.svg" width="100%"/>
 </picture>

@@ -27,8 +27,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#5b34c9&color_dots=#ece9f1,#d9c6ff,#b996ff,#8a5cf0,#5b34c9
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#ffffff&color_dots=#1b162b,#3b2378,#6a3fc4,#9a6bff,#d9c6ff
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
