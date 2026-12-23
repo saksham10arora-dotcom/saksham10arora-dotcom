@@ -59,8 +59,10 @@ const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3
 function pose(t) {
   // 0 = the flat graph, 1 = standing up
   const rise = t < UP ? (t - FLAT) / (UP - FLAT) : t < HOLD2 ? 1 : 1 - (t - HOLD2) / (DURATION - HOLD2)
-  const turn = t < HOLD1 ? 0 : t < TURN ? ease((t - HOLD1) / (TURN - HOLD1)) : 1, back = t < HOLD2 ? 0 : ease((t - HOLD2) / (DURATION - HOLD2) * 1.02)
-  const tilt = t < UP ? 1 - ease((t - FLAT) / (UP - FLAT)) : back, az = (turn - back) * Math.PI / 2
+  const turn = t < HOLD1 ? 0 : t < TURN ? ease((t - HOLD1) / (TURN - HOLD1)) : 1, p = (t - HOLD2) / (DURATION - HOLD2)
+  // Coming back it swings round first and tilts up after, so the long side never points up the frame.
+  const back = t < HOLD2 ? 0 : ease(p * 1.45), up = t < HOLD2 ? 0 : ease((p - 0.16) / 0.82)
+  const tilt = t < UP ? 1 - ease((t - FLAT) / (UP - FLAT)) : up, az = (turn - back) * Math.PI / 2
   const lift = t > HOLD1 && t < TURN ? Math.sin(Math.PI * turn) * 0.27 : 0, el = clamp(tilt * Math.PI / 2 + lift, 0, Math.PI / 2)
   const depth = 1 - 0.68 * Math.sin(el) ** 2
   days.forEach((d, i) => {
@@ -73,7 +75,7 @@ function pose(t) {
   })
   mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true
   flat.value = 1 - soft(rise * 5)
-  const diag = Math.abs(Math.sin(2 * az)), span = mix(mix(45, 57.5, tilt), 66, clamp(Math.max(diag * (1 - tilt), 1.5 * Math.sin(Math.PI * clamp(tilt)))))
+  const diag = Math.abs(Math.sin(2 * az)), span = mix(mix(45, 57.5, tilt), 66, clamp(Math.max(diag * (1 - tilt), 1.5 * Math.sin(Math.PI * clamp(tilt))))) + 12 * diag * Math.sin(Math.PI * clamp(tilt))
   const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)), mid = new THREE.Vector3(0, 0, mix(3, 0, tilt))
   camera.position.copy(mid).addScaledVector(dir, 150); camera.up.set(-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)); camera.lookAt(mid)
   camera.right = span / 2; camera.left = -span / 2; camera.top = span / 2 * H / W; camera.bottom = -camera.top; camera.updateProjectionMatrix(); camera.updateMatrixWorld()
