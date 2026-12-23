@@ -35,14 +35,14 @@ These are recordings. Click one to walk in.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://saksham.digital/fold-city/"><img src="assets/worlds/fold-city.avif" alt="A night city that folds shut around you" width="100%"></a><br><sub>A night city that folds shut around you</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/mayhem-island/"><img src="assets/worlds/mayhem-island.avif" alt="Drive a toy car through my name" width="100%"></a><br><sub>Drive a toy car through my name</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/threshold/"><img src="assets/worlds/threshold.avif" alt="Four doors, four worlds in the same place" width="100%"></a><br><sub>Four doors, four worlds in the same place</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/next-page/"><img src="assets/worlds/next-page.avif" alt="A city that ends in a torn page, with the next city behind it" width="100%"></a><br><sub>A city that ends in a torn page, with the next city behind it</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/dollhouse/"><img src="assets/worlds/dollhouse.avif" alt="A room with a model of itself inside. Move one chair and every chair moves" width="100%"></a><br><sub>A room with a model of itself inside. Move one chair and every chair moves</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/take-the-moon/"><img src="assets/worlds/take-the-moon.avif" alt="Pick the moon out of the sky and use it as a lamp" width="100%"></a><br><sub>Pick the moon out of the sky and use it as a lamp</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://saksham.digital/murmuration/"><img src="assets/worlds/murmuration.avif" alt="A million particles that spell your name" width="100%"></a><br><sub>A million particles that spell your name</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/impossible-objects/"><img src="assets/worlds/impossible-objects.avif" alt="A black hole that bends the light behind it" width="100%"></a><br><sub>A black hole that bends the light behind it</sub></td>
-<td width="33%" valign="top"><a href="https://saksham.digital/photon-lab/"><img src="assets/worlds/photon-lab.avif" alt="Glass and light, traced ray by ray" width="100%"></a><br><sub>Glass and light, traced ray by ray</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/endless-stairs/"><img src="assets/worlds/endless-stairs.avif" alt="Stairs that only go down and never get lower" width="100%"></a><br><sub>Stairs that only go down and never get lower</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/cube-city/"><img src="assets/worlds/cube-city.avif" alt="Six places on one cube. Turn it and the streets change" width="100%"></a><br><sub>Six places on one cube. Turn it and the streets change</sub></td>
+<td width="33%" valign="top"><a href="https://saksham.digital/places/small-universe/"><img src="assets/worlds/small-universe.avif" alt="A universe so small that what you throw ahead comes back from behind" width="100%"></a><br><sub>A universe so small that what you throw ahead comes back from behind</sub></td>
 </tr>
 </table>
 
