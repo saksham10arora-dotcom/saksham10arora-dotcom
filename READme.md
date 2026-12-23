@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://saksham.digital"><img src="assets/goated.gif" alt="A swirling blue sky. In the middle it says: wait, i am goated." width="100%"/></a>
+<a href="https://saksham.digital"><img src="assets/goated.jpg" alt="Drawing of a man seen from behind, looking up at a swirling blue sky. It says: Wait iam goated" width="100%"/></a>
 
 ```
 $ whoami
