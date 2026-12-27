@@ -1,10 +1,3 @@
-
-```
-$ whoami
-Saksham Arora · I build things where the interesting constraint is the data.
-Data Science · Quant Research · Systems · C++20
-```
-
 <img src="assets/poster-degrees.gif" alt="Poster: two degrees at once. BS Data Science at IIT Madras, BTech CSE at GGSIPU" width="32.4%"/> <img src="assets/poster-data.gif" alt="Poster: I saw it in the data" width="32.4%"/> <img src="assets/poster-drums.gif" alt="Poster: Grade 8 drums. Sorry, neighbours." width="32.4%"/>
 
 </div>
